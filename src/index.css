@@ -1,0 +1,265 @@
+/*
+ * Font loading moved to <link rel="preconnect"> + <link rel="stylesheet">
+ * in index.html so the browser can kick off the font request in parallel
+ * with CSS parsing. @import here forces a render-blocking sequential fetch.
+ */
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Sora', 'Avenir Next', sans-serif;
+  --font-body: 'Space Grotesk', 'Avenir Next', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --color-ink-950: #05070d;
+  --color-ink-900: #0b1020;
+  --color-ink-800: #111c32;
+  --color-ink-700: #1d2b49;
+
+  --color-accent-300: #79ffe0;
+  --color-accent-400: #4bf7de;
+  --color-accent-500: #2de4d2;
+
+  --color-sun-400: #f2bf74;
+  --color-sun-500: #e3a54d;
+
+  --color-text-100: #f3f8ff;
+  --color-text-300: #b7c6df;
+}
+
+:root {
+  color-scheme: dark;
+  --page-glow:
+    radial-gradient(
+      1000px 500px at 10% -10%,
+      rgba(45, 228, 210, 0.16),
+      transparent 60%
+    ),
+    radial-gradient(
+      700px 450px at 95% 8%,
+      rgba(242, 191, 116, 0.14),
+      transparent 55%
+    ),
+    radial-gradient(
+      900px 550px at 50% 115%,
+      rgba(74, 111, 177, 0.22),
+      transparent 65%
+    );
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: #05070d;
+}
+
+/* Respect user motion preferences; keep smooth scroll only when safe. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid rgba(121, 255, 224, 0.85);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  font-family: var(--font-body);
+  color: var(--color-text-100);
+  background:
+    linear-gradient(
+      180deg,
+      rgba(5, 7, 13, 0.98) 0%,
+      rgba(8, 12, 21, 0.98) 35%,
+      rgba(6, 10, 17, 1) 100%
+    ),
+    var(--page-glow);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100svh;
+}
+
+section {
+  scroll-margin-top: 6.5rem;
+}
+
+::selection {
+  color: #051013;
+  background: rgba(121, 255, 224, 0.92);
+}
+
+@layer components {
+  .section-shell {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-spacing {
+    @apply py-16 sm:py-20 lg:py-28;
+  }
+
+  .glass-panel {
+    @apply rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl;
+    box-shadow: 0 12px 40px rgba(6, 10, 20, 0.45);
+  }
+
+  .glass-card {
+    @apply rounded-2xl border border-white/10 bg-white/5 backdrop-blur-lg;
+    box-shadow: 0 10px 30px rgba(3, 9, 18, 0.35);
+  }
+
+  .heading-gradient {
+    background: linear-gradient(120deg, #f8f6f2 0%, #8fffe7 45%, #f2bf74 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .muted-copy {
+    @apply leading-relaxed text-text-300;
+  }
+
+  .button-primary {
+    @apply inline-flex items-center justify-center rounded-full border border-accent-300/45 bg-accent-500/15 px-5 py-2.5 font-medium text-accent-300 transition;
+  }
+
+  .button-primary:hover {
+    @apply border-accent-300/70 bg-accent-500/20;
+    transform: translateY(-2px);
+  }
+
+  .button-ghost {
+    @apply inline-flex items-center justify-center rounded-full border border-white/20 px-5 py-2.5 font-medium text-text-100 transition;
+  }
+
+  .button-ghost:hover {
+    @apply border-white/35 bg-white/10;
+    transform: translateY(-2px);
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  .skip-link {
+    @apply sr-only;
+  }
+
+  .skip-link:focus {
+    @apply not-sr-only fixed left-4 top-4 z-[120] rounded-full bg-accent-300 px-4 py-2 text-sm font-semibold text-ink-950;
+  }
+
+  .tilt-card {
+    transform-style: preserve-3d;
+    transition: transform 160ms ease-out, border-color 160ms ease-out;
+    will-change: transform;
+    --spotlight-x: 50%;
+    --spotlight-y: 50%;
+  }
+
+  .tilt-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 180ms ease-out;
+    background: radial-gradient(
+      450px circle at var(--spotlight-x) var(--spotlight-y),
+      rgba(121, 255, 224, 0.25),
+      rgba(121, 255, 224, 0.02) 40%,
+      transparent 70%
+    );
+  }
+
+  .tilt-card:hover::before {
+    opacity: 1;
+  }
+
+  .timeline-line {
+    background: linear-gradient(
+      180deg,
+      rgba(121, 255, 224, 0.7) 0%,
+      rgba(121, 255, 224, 0.05) 100%
+    );
+  }
+
+  .input-shell {
+    @apply w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-text-100 outline-none transition;
+  }
+
+  .input-shell:focus {
+    @apply border-accent-300/60 bg-white/10;
+    box-shadow: 0 0 0 3px rgba(121, 255, 224, 0.2);
+  }
+}
+
+@keyframes blobDriftA {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-26px, 20px, 0) scale(1.08);
+  }
+}
+
+@keyframes blobDriftB {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(24px, -24px, 0) scale(0.94);
+  }
+}
+
+@keyframes blobDriftC {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(16px, 26px, 0) scale(1.1);
+  }
+}
+
+.bg-blob-a {
+  animation: blobDriftA 14s ease-in-out infinite;
+}
+
+.bg-blob-b {
+  animation: blobDriftB 16s ease-in-out infinite;
+}
+
+.bg-blob-c {
+  animation: blobDriftC 18s ease-in-out infinite;
+}
+
+@media (pointer: coarse) {
+  .cursor-layer {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .bg-blob-a,
+  .bg-blob-b,
+  .bg-blob-c {
+    animation: none;
+  }
+}

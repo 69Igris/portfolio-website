@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#05070d" />
+
+    <!-- Baseline clickjacking / MIME sniffing / referrer hardening. Most
+         of these are most effective as HTTP headers (see public/_headers
+         and vercel.json) but the <meta> versions give us a reasonable
+         default when the host doesn't forward headers. -->
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+    <title>Aaryan Yadav — Creative Frontend Engineer & 3D Web Developer</title>
+    <meta
+      name="description"
+      content="Portfolio of Aaryan Yadav — a creative frontend engineer building immersive, high-performance web experiences with React, Three.js, GSAP, and Framer Motion."
+    />
+    <meta
+      name="keywords"
+      content="Aaryan Yadav, frontend engineer, React developer, Three.js, GSAP, Framer Motion, portfolio, creative developer, web design, 3D web"
+    />
+    <meta name="author" content="Aaryan Yadav" />
+    <link rel="canonical" href="https://aaryandev.dev/" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://aaryandev.dev/" />
+    <meta property="og:site_name" content="Aaryan Yadav" />
+    <meta property="og:title" content="Aaryan Yadav — Creative Frontend Engineer" />
+    <meta
+      property="og:description"
+      content="Immersive, high-performance web experiences built with React, Three.js, GSAP, and Framer Motion."
+    />
+    <meta property="og:image" content="https://aaryandev.dev/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@Work_with_Igris" />
+    <meta name="twitter:creator" content="@Work_with_Igris" />
+    <meta name="twitter:title" content="Aaryan Yadav — Creative Frontend Engineer" />
+    <meta
+      name="twitter:description"
+      content="Immersive, high-performance web experiences built with React, Three.js, GSAP, and Framer Motion."
+    />
+    <meta name="twitter:image" content="https://aaryandev.dev/og-image.png" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Preconnect to Google Fonts so font fetches run in parallel with CSS. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Sora:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    />
+
+    <!-- Structured data for SEO (Person schema). -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Aaryan Yadav",
+        "url": "https://aaryandev.dev/",
+        "jobTitle": "Creative Frontend Engineer",
+        "sameAs": [
+          "https://github.com/69Igris",
+          "https://www.linkedin.com/in/aaryan-yadav-272b8a315/",
+          "https://x.com/Work_with_Igris"
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <div style="padding:2rem;font-family:system-ui,sans-serif;color:#f3f8ff;background:#05070d;min-height:100vh">
+        <h1>JavaScript required</h1>
+        <p>
+          This portfolio is a single-page React application. Please enable
+          JavaScript to view it, or reach me directly at
+          <a style="color:#79ffe0" href="mailto:work.with.igris@gmail.com">work.with.igris@gmail.com</a>.
+        </p>
+      </div>
+    </noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
