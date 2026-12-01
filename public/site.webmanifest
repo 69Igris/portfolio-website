@@ -1,12 +1,12 @@
 {
-  "name": "Aaryan Yadav — Creative Frontend Engineer",
-  "short_name": "Aaryan Dev",
-  "description": "Portfolio of Aaryan Yadav — immersive, high-performance web experiences.",
+  "name": "Aaryan Yadav — AI Engineer",
+  "short_name": "Aaryan Yadav",
+  "description": "AI engineer who builds agents that check their own work.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#05070d",
-  "theme_color": "#05070d",
+  "background_color": "#0A0A0C",
+  "theme_color": "#0A0A0C",
   "icons": [
     {
       "src": "/favicon.svg",

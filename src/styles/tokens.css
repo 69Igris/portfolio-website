@@ -1,0 +1,43 @@
+/* Design tokens (DESIGN.md §2). Dark is the default; light follows the OS
+   preference, and data-theme="light|dark" on <html> forces either one. */
+:root {
+  color-scheme: dark;
+  --bg: #0a0a0c;
+  --ink: #eceae4;
+  --mute: #9a9a9f;
+  --line: rgba(236, 234, 228, 0.12);
+  --card: rgba(18, 18, 22, 0.72);
+  --acc: #ff5a1f;
+  --on: #0a0a0c;
+
+  --font: 'Inter Tight', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  --r-pill: 999px;
+  --r-card: 24px;
+  --r-job: 20px;
+  --r-term: 22px;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) {
+    color-scheme: light;
+    --bg: #efede8;
+    --ink: #15161a;
+    --mute: #55565c;
+    --line: rgba(21, 22, 26, 0.14);
+    --card: rgba(255, 255, 255, 0.72);
+    --acc: #b83500;
+    --on: #ffffff;
+  }
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #efede8;
+  --ink: #15161a;
+  --mute: #55565c;
+  --line: rgba(21, 22, 26, 0.14);
+  --card: rgba(255, 255, 255, 0.72);
+  --acc: #b83500;
+  --on: #ffffff;
+}

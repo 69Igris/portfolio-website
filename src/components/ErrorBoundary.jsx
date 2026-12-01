@@ -42,41 +42,28 @@ class ErrorBoundary extends Component {
   render() {
     if (this.state.hasError) {
       return (
-        <main
-          id="main-content"
-          role="alert"
-          className="section-shell flex min-h-screen items-center justify-center pt-24"
-        >
-          <section className="glass-panel max-w-2xl p-8 text-center sm:p-10">
-            <p className="font-mono text-xs uppercase tracking-[0.32em] text-accent-300/80">
-              Unexpected error
-            </p>
-            <h1 className="mt-4 font-display text-4xl font-semibold text-text-100 sm:text-5xl">
-              Something went wrong
-            </h1>
-            <p className="muted-copy mt-4 text-sm sm:text-base">
-              The page hit an unexpected snag. Try reloading — if this keeps
-              happening, please get in touch.
-            </p>
-
-            <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <button
-                type="button"
-                onClick={this.handleReset}
-                className="button-primary text-sm"
-              >
-                Try Again
-              </button>
-              <a href="/" className="button-ghost text-sm">
-                Go Home
-              </a>
+        <main id="main" role="alert">
+          <section className="lost">
+            <div className="wrap">
+              <h2>Something went wrong.</h2>
+              <p className="lead" style={{ margin: '0 auto 32px' }}>
+                The page hit an unexpected snag. Try reloading — if it keeps happening, email
+                work.with.igris@gmail.com.
+              </p>
+              <div className="cta" style={{ justifyContent: 'center' }}>
+                <button type="button" onClick={this.handleReset} className="btn p">
+                  Try again
+                </button>
+                <a href="/" className="btn">
+                  Go home
+                </a>
+              </div>
+              {import.meta.env.DEV && this.state.error ? (
+                <pre style={{ textAlign: 'left', overflow: 'auto', marginTop: 24, fontSize: 13 }}>
+                  {String(this.state.error?.stack || this.state.error)}
+                </pre>
+              ) : null}
             </div>
-
-            {import.meta.env.DEV && this.state.error ? (
-              <pre className="mt-6 overflow-auto rounded-xl border border-white/10 bg-black/40 p-4 text-left text-xs text-text-300">
-                {String(this.state.error?.stack || this.state.error)}
-              </pre>
-            ) : null}
           </section>
         </main>
       )

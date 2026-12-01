@@ -3,8 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#05070d" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#0A0A0C" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#EFEDE8" media="(prefers-color-scheme: light)" />
 
     <!-- Baseline clickjacking / MIME sniffing / referrer hardening. Most
          of these are most effective as HTTP headers (see public/_headers
@@ -13,14 +14,14 @@
     <meta http-equiv="X-Content-Type-Options" content="nosniff" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
 
-    <title>Aaryan Yadav — Creative Frontend Engineer & 3D Web Developer</title>
+    <title>Aaryan Yadav — AI Engineer</title>
     <meta
       name="description"
-      content="Portfolio of Aaryan Yadav — a creative frontend engineer building immersive, high-performance web experiences with React, Three.js, GSAP, and Framer Motion."
+      content="AI engineer who builds agents that check their own work — grounded in real data, validated before they act, shipped to production."
     />
     <meta
       name="keywords"
-      content="Aaryan Yadav, frontend engineer, React developer, Three.js, GSAP, Framer Motion, portfolio, creative developer, web design, 3D web"
+      content="Aaryan Yadav, AI engineer, RAG, AI agents, LLM, full-stack, portfolio"
     />
     <meta name="author" content="Aaryan Yadav" />
     <link rel="canonical" href="https://aaryandev.dev/" />
@@ -29,10 +30,10 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://aaryandev.dev/" />
     <meta property="og:site_name" content="Aaryan Yadav" />
-    <meta property="og:title" content="Aaryan Yadav — Creative Frontend Engineer" />
+    <meta property="og:title" content="Aaryan Yadav — AI Engineer" />
     <meta
       property="og:description"
-      content="Immersive, high-performance web experiences built with React, Three.js, GSAP, and Framer Motion."
+      content="AI engineer who builds agents that check their own work — grounded in real data, validated before they act, shipped to production."
     />
     <meta property="og:image" content="https://aaryandev.dev/og-image.png" />
     <meta property="og:image:width" content="1200" />
@@ -42,10 +43,10 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@Work_with_Igris" />
     <meta name="twitter:creator" content="@Work_with_Igris" />
-    <meta name="twitter:title" content="Aaryan Yadav — Creative Frontend Engineer" />
+    <meta name="twitter:title" content="Aaryan Yadav — AI Engineer" />
     <meta
       name="twitter:description"
-      content="Immersive, high-performance web experiences built with React, Three.js, GSAP, and Framer Motion."
+      content="AI engineer who builds agents that check their own work — grounded in real data, validated before they act, shipped to production."
     />
     <meta name="twitter:image" content="https://aaryandev.dev/og-image.png" />
 
@@ -62,7 +63,7 @@
     />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Sora:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap"
     />
 
     <!-- Structured data for SEO (Person schema). -->
@@ -72,11 +73,12 @@
         "@type": "Person",
         "name": "Aaryan Yadav",
         "url": "https://aaryandev.dev/",
-        "jobTitle": "Creative Frontend Engineer",
+        "jobTitle": "AI Engineer",
         "sameAs": [
           "https://github.com/69Igris",
           "https://www.linkedin.com/in/aaryan-yadav-272b8a315/",
-          "https://x.com/Work_with_Igris"
+          "https://x.com/Work_with_Igris",
+          "https://leetcode.com/u/igris68"
         ]
       }
     </script>
@@ -84,12 +86,12 @@
   <body>
     <div id="root"></div>
     <noscript>
-      <div style="padding:2rem;font-family:system-ui,sans-serif;color:#f3f8ff;background:#05070d;min-height:100vh">
+      <div style="padding:2rem;font-family:system-ui,sans-serif;color:#ECEAE4;background:#0A0A0C;min-height:100vh">
         <h1>JavaScript required</h1>
         <p>
           This portfolio is a single-page React application. Please enable
           JavaScript to view it, or reach me directly at
-          <a style="color:#79ffe0" href="mailto:work.with.igris@gmail.com">work.with.igris@gmail.com</a>.
+          <a style="color:#FF5A1F" href="mailto:work.with.igris@gmail.com">work.with.igris@gmail.com</a>.
         </p>
       </div>
     </noscript>

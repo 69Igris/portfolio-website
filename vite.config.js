@@ -1,6 +1,5 @@
 import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
-import tailwindcss from '@tailwindcss/vite'
 
 /**
  * Production-grade Vite config.
@@ -22,7 +21,7 @@ export default defineConfig(({ mode }) => {
 
   return {
     base: process.env.VITE_BASE_PATH || '/',
-    plugins: [react(), tailwindcss()],
+    plugins: [react()],
     server: {
       port: 5173,
       strictPort: false,
@@ -48,14 +47,8 @@ export default defineConfig(({ mode }) => {
             if (id.includes('three') || id.includes('@react-three')) {
               return 'three'
             }
-            if (id.includes('gsap')) {
-              return 'gsap'
-            }
-            if (id.includes('framer-motion') || id.includes('motion-dom')) {
+            if (id.includes('gsap') || id.includes('lenis')) {
               return 'motion'
-            }
-            if (id.includes('react-router')) {
-              return 'router'
             }
             if (id.includes('react-dom') || id.includes('/react/')) {
               return 'react'

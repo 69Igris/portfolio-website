@@ -1,17 +1,17 @@
 # Portfolio — Aaryan Yadav
 
-Immersive creative-frontend portfolio built with React 19, Vite, Three.js,
-GSAP, and Framer Motion. Ships as a static single-page app with
-production-grade security headers, route-based code splitting, and an
-error boundary so runtime failures never white-screen the site.
+A single-page portfolio where the page is an embedding space: ~5,000 glowing
+points on a fixed WebGL stage re-form into a new shape for every chapter, and
+an "Ask my résumé" terminal answers questions with cited retrieval, all in the
+browser.
 
 ## Stack
 
-- **Framework**: React 19 + React Router 7
-- **Build**: Vite 8 (manual vendor chunking, esbuild minify)
-- **Styling**: Tailwind CSS 4 via `@tailwindcss/vite`
-- **Motion**: Framer Motion + GSAP (with `prefers-reduced-motion` support)
-- **3D**: `@react-three/fiber` + `@react-three/drei`
+- **Framework**: React 19, Vite 8
+- **3D**: Three.js + `@react-three/fiber` (lazy-loaded after first paint)
+- **Motion**: GSAP (ScrollTrigger, SplitText) + Lenis, all switched off for
+  `prefers-reduced-motion`
+- **Styling**: plain CSS with design tokens (`src/styles/tokens.css`)
 - **Lint**: ESLint 9 (flat config) with React Hooks rules
 
 ## Getting started
@@ -59,8 +59,8 @@ The `dist/` directory is a plain static bundle — host it anywhere.
   nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, and a
   tight `Permissions-Policy` are applied via host configs.
 - Every external `target="_blank"` link uses `rel="noopener noreferrer"`.
-- Contact form validates email format, caps field lengths, and has a
-  honeypot to silently discard bot submissions.
+- The Ask terminal runs entirely client-side: nothing typed into it leaves
+  the browser.
 - Production bundles strip `console.log`/`console.info`/`console.debug`.
 - An app-wide `<ErrorBoundary>` catches render-time failures so the rest
   of the page stays usable.
@@ -69,16 +69,17 @@ The `dist/` directory is a plain static bundle — host it anywhere.
 
 ```
 src/
-├── animations/     # GSAP and Framer Motion animation primitives
-├── components/     # Reusable UI (ErrorBoundary, NavBar, modals, 3D scene)
-├── hooks/          # useGsapReveal, useTiltEffect, useMousePosition, ...
-├── pages/          # Route-level components (code-split via React.lazy)
-├── routes/         # Router definitions + Suspense fallback
-├── sections/       # Large page compositions (Hero, Projects, Contact, ...)
-├── utils/          # constants, class-name helper
-├── App.jsx         # Layout shell (nav, cursor, scroll progress)
-├── main.jsx        # Root + ErrorBoundary + BrowserRouter
-└── index.css       # Tailwind layer + custom CSS components
+├── components/
+│   ├── Stage/          # ParticleStage (R3F), shapes, physics, shaders, lazy loader
+│   ├── AskAaryan/      # Ask terminal UI, résumé KB, keyword retrieval
+│   ├── Nav, Hero, Experience, Work, WinsStrip, Contact, Footer
+│   └── Preloader, Cursor, ErrorBoundary
+├── content/site.js     # every piece of copy and every link
+├── motion/motion.js    # Lenis, ScrollTrigger reveals, hero reveal, count-ups
+├── store/stage.js      # shared state between the DOM and the WebGL stage
+├── styles/tokens.css   # colour/type tokens, dark + light
+├── App.jsx             # page shell
+└── index.css           # all styles
 ```
 
 ## License
