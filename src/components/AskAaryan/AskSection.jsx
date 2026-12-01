@@ -8,7 +8,6 @@ export default function AskSection() {
         <h2 id="ask-title">{ask.heading}</h2>
         <p className="sub">{ask.sub}</p>
         <AskTerminal />
-        <p className="note">{ask.note}</p>
       </div>
     </section>
   )

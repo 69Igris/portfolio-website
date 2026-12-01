@@ -99,7 +99,6 @@ export const ask = {
   greeting:
     "Hi — ask me about Aaryan's internships, projects, stack or wins. Every answer cites the résumé line it came from.",
   placeholder: 'How does he stop LLMs from hallucinating?',
-  note: 'Runs entirely in your browser — keyword retrieval over résumé chunks, no LLM, nothing sent anywhere.',
 }
 
 export const contact = {

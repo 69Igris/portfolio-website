@@ -3,7 +3,7 @@ import gsap from 'gsap'
 import { isFree } from './Stage/useParticlePhysics'
 
 const HOT = 'a, button, .card, .job, .chips button, label'
-const TEXT = 'p, h1, h2, h3, li, .pill, .note, .sub, .d, .no, .term'
+const TEXT = 'p, h1, h2, h3, li, .pill, .sub, .d, .no, .term'
 
 /** Desktop-only cursor: 8px accent dot → 44px ring over links/cards → "drag" over empty canvas. */
 export default function Cursor() {

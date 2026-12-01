@@ -564,12 +564,6 @@ h3 {
   outline-offset: -5px;
   outline-color: var(--on);
 }
-.note {
-  text-align: center;
-  color: var(--mute);
-  font-size: 13px;
-  margin: 14px 0 0;
-}
 
 /* contact */
 #contact {
