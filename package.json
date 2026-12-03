@@ -5,7 +5,7 @@
   "description": "Aaryan Yadav — AI engineer portfolio built with React, Vite, Three.js and GSAP.",
   "type": "module",
   "engines": {
-    "node": ">=20.11"
+    "node": ">=20.19"
   },
   "scripts": {
     "dev": "vite",

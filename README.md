@@ -17,7 +17,7 @@ browser.
 ## Getting started
 
 ```bash
-# Prereqs: Node >= 20.11
+# Prereqs: Node >= 20.19 (22 LTS recommended)
 npm install
 cp .env.example .env.local   # edit values as needed
 npm run dev
