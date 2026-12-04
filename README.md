@@ -17,7 +17,7 @@ browser.
 ## Getting started
 
 ```bash
-# Prereqs: Node >= 20.19 (22 LTS recommended)
+# Prereqs: Node >= 20.19 (CI uses the version in .nvmrc: 22)
 npm install
 cp .env.example .env.local   # edit values as needed
 npm run dev
