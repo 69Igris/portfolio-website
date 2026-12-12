@@ -1,7 +1,7 @@
 // Every piece of copy and every link on the site lives here (DESIGN.md §5).
 // Edit this file, not the components, to change what the page says.
 
-export const email = 'work.with.igris@gmail.com'
+export const email = 'aaryan.yadav2024@nst.rishihood.edu.in'
 
 export const links = {
   github: 'https://github.com/69Igris',
