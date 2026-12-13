@@ -1,5 +1,9 @@
-import { experience } from '../content/site'
-import RichText from './RichText'
+import { Link } from 'react-router-dom'
+import { experience, experiencePage } from '../content/site'
+
+// Home summary: the two internships from the Experience page, one line each,
+// with what was shipped as a quick list. The full story lives on /experience.
+const roles = experiencePage.timeline.filter((t) => t.shipped.length > 0)
 
 export default function Experience() {
   return (
@@ -7,21 +11,28 @@ export default function Experience() {
       <div className="wrap">
         <div className="side">
           <h2 id="exp-title">{experience.heading}</h2>
-          {experience.jobs.map((job) => (
-            <article className="job" key={job.title}>
+          {roles.map((t) => (
+            <article className="job" key={t.id}>
               <div className="w">
-                <h3>{job.title}</h3>
-                <span className="d">{job.dates}</span>
+                <h3>
+                  {t.org} <span className="job-role">· {t.role}</span>
+                </h3>
+                <span className="d">{t.when}</span>
               </div>
-              <ul>
-                {job.points.map((p) => (
-                  <li key={p}>
-                    <RichText text={p} />
-                  </li>
+              <p className="job-brief">{t.brief}</p>
+              <ul className="job-shipped" aria-label="Shipped">
+                {t.shipped.map((s) => (
+                  <li key={s.title}>{s.title}</li>
                 ))}
               </ul>
+              <Link className="job-more" to={`/experience#${t.id}`}>
+                Read more<span className="sr-only"> about {t.org}</span> →
+              </Link>
             </article>
           ))}
+          <Link className="more" to="/experience">
+            Full timeline →
+          </Link>
         </div>
       </div>
     </section>

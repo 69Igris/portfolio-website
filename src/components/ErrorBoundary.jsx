@@ -48,7 +48,7 @@ class ErrorBoundary extends Component {
               <h2>Something went wrong.</h2>
               <p className="lead" style={{ margin: '0 auto 32px' }}>
                 The page hit an unexpected snag. Try reloading — if it keeps happening, email
-                work.with.igris@gmail.com.
+                work.aaryan.yadav@gmail.com.
               </p>
               <div className="cta" style={{ justifyContent: 'center' }}>
                 <button type="button" onClick={this.handleReset} className="btn p">

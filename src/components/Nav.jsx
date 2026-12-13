@@ -1,31 +1,51 @@
+import { useEffect, useState } from 'react'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import { links, nav } from '../content/site'
-import { useActiveSection } from '../store/stage'
-
-const SECTION_INDEX = { exp: 1, work: 2, ask: 3, contact: 4 }
 
 export default function Nav() {
-  const active = useActiveSection()
+  const { pathname } = useLocation()
+  const [open, setOpen] = useState(false)
+
+  // Close the phone menu on Escape (tapping a link closes it too).
+  useEffect(() => {
+    if (!open) return
+    const esc = (e) => e.key === 'Escape' && setOpen(false)
+    addEventListener('keydown', esc)
+    return () => removeEventListener('keydown', esc)
+  }, [open])
+
+  const isOn = (to) => pathname === to
+
+  const items = nav.map(({ to, label }) => (
+    <NavLink key={to} to={to} className={() => `l${isOn(to) ? ' on' : ''}`} aria-current={isOn(to) ? 'page' : undefined}>
+      {label}
+    </NavLink>
+  ))
+
   return (
-    <header className="site-header">
+    <header className={`site-header${open ? ' open' : ''}`}>
       <div className="wrap">
         <nav className="nav" aria-label="Main">
-          <a className="mark" href="#hero" aria-label="Aaryan Yadav, back to top">
+          <Link className="mark" to="/" aria-label="Aaryan Yadav, home">
             AY<b>.</b>
-          </a>
-          {nav.map(({ id, label }) => (
-            <a
-              key={id}
-              className={`l${active === SECTION_INDEX[id] ? ' on' : ''}`}
-              href={`#${id}`}
-              aria-current={active === SECTION_INDEX[id] ? 'true' : undefined}
-            >
-              {label}
-            </a>
-          ))}
-          <a className="btn p" href={links.github} target="_blank" rel="noopener noreferrer">
+          </Link>
+          {items}
+          <a className="btn p gh" href={links.github} target="_blank" rel="noopener noreferrer">
             GitHub ↗
           </a>
+          <button
+            type="button"
+            className="menu-btn"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            onClick={() => setOpen((o) => !o)}
+          >
+            {open ? 'Close' : 'Menu'}
+          </button>
         </nav>
+      </div>
+      <div className="mobile-menu" id="mobile-menu" hidden={!open} onClick={() => setOpen(false)}>
+        <div className="wrap">{items}</div>
       </div>
     </header>
   )

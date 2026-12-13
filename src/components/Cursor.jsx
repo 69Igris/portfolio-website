@@ -1,11 +1,9 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
-import { isFree } from './Stage/useParticlePhysics'
 
 const HOT = 'a, button, .card, .job, .chips button, label'
-const TEXT = 'p, h1, h2, h3, li, .pill, .sub, .d, .no, .term'
 
-/** Desktop-only cursor: 8px accent dot → 44px ring over links/cards → "drag" over empty canvas. */
+/** Desktop-only cursor: 8px accent dot that grows into a 44px ring over links and cards. */
 export default function Cursor() {
   const el = useRef()
 
@@ -24,7 +22,6 @@ export default function Cursor() {
       const overInput = t instanceof Element && t.closest('input, textarea')
       c.classList.toggle('show', !overInput)
       c.classList.toggle('ring', t instanceof Element && !!t.closest(HOT))
-      c.classList.toggle('drag', isFree(t) && !t.closest(TEXT))
     }
     const hide = () => c.classList.remove('show')
     addEventListener('pointermove', move, { passive: true })
@@ -39,7 +36,6 @@ export default function Cursor() {
   return (
     <div className="cursor" ref={el} aria-hidden="true">
       <span className="dot" />
-      <span className="lbl">drag</span>
     </div>
   )
 }

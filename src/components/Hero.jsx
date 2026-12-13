@@ -2,7 +2,7 @@ import { hero } from '../content/site'
 
 export default function Hero() {
   return (
-    <section id="hero" data-shape="0" aria-labelledby="hero-title">
+    <section id="hero" className="hero" data-shape="0" aria-labelledby="hero-title">
       <div className="wrap">
         <div className="side">
           <h1 id="hero-title">

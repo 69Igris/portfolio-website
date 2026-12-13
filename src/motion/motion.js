@@ -8,6 +8,44 @@ gsap.registerPlugin(ScrollTrigger, SplitText)
 
 export const prefersReducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 const MOTION = '(prefers-reduced-motion: no-preference)'
+// The pinned horizontal gallery only runs on wide screens with motion allowed.
+const WIDE_MOTION = '(min-width: 800px) and (prefers-reduced-motion: no-preference)'
+
+/* ---------------- smooth scroll (one instance for the whole app) ---------------- */
+
+let lenis = null
+export const getLenis = () => lenis
+/** Current scroll velocity in px/frame (0 without Lenis). Marquees read it every tick. */
+export const scrollVelocity = () => lenis?.velocity ?? 0
+
+export function startSmoothScroll() {
+  const mm = gsap.matchMedia()
+  mm.add(MOTION, () => {
+    lenis = new Lenis({ anchors: true, autoRaf: false })
+    lenis.on('scroll', ScrollTrigger.update)
+    const raf = (time) => lenis.raf(time * 1000)
+    gsap.ticker.add(raf)
+    gsap.ticker.lagSmoothing(0)
+    return () => {
+      gsap.ticker.remove(raf)
+      lenis.destroy()
+      lenis = null
+    }
+  })
+  return () => mm.revert()
+}
+
+/** Jump to the top of a new page, or to #hash on it. */
+export function scrollToRouteTarget(hash) {
+  const el = hash ? document.getElementById(hash.slice(1)) : null
+  if (lenis) {
+    lenis.resize()
+    lenis.scrollTo(el ?? 0, { immediate: !el, force: true, duration: 1.2 })
+  } else if (el) el.scrollIntoView()
+  else window.scrollTo(0, 0)
+}
+
+/* ---------------- per-page wiring ---------------- */
 
 /**
  * Section tracking (always on, reduced motion included): the section crossing
@@ -26,22 +64,15 @@ export function trackSections() {
 }
 
 /**
- * All motion polish (DESIGN.md §6) under one gsap.matchMedia(), so none of it
- * runs when the visitor prefers reduced motion. Returns a cleanup function.
+ * Motion for whatever page is mounted (DESIGN.md §6), under one gsap.matchMedia()
+ * so none of it runs for reduced motion. Call again after every route change.
  */
-export function setupMotion() {
+export function setupPageMotion() {
   const mm = gsap.matchMedia()
 
   mm.add(MOTION, () => {
-    // Smooth scrolling, driven by GSAP's ticker so ScrollTrigger stays in sync.
-    const lenis = new Lenis({ anchors: true, autoRaf: false })
-    lenis.on('scroll', ScrollTrigger.update)
-    const raf = (time) => lenis.raf(time * 1000)
-    gsap.ticker.add(raf)
-    gsap.ticker.lagSmoothing(0)
-
     // Section headings: line-mask reveal at top 80%.
-    const splits = gsap.utils.toArray('h2').map(
+    const splits = gsap.utils.toArray('main h2').map(
       (h) =>
         new SplitText(h, {
           type: 'lines',
@@ -59,13 +90,23 @@ export function setupMotion() {
         }),
     )
 
-    // Cards and jobs: fade up 24px, 0.06s stagger.
-    gsap.set('.job, .card', { autoAlpha: 0, y: 24 })
-    ScrollTrigger.batch('.job, .card', {
-      start: 'top 88%',
+    // Cards, jobs and anything marked .reveal: fade up 24px, 0.06s stagger.
+    const targets = '.job, .card, .reveal, .chapter, .shipped li, .row-link'
+    gsap.set(targets, { autoAlpha: 0, y: 24 })
+    ScrollTrigger.batch(targets, {
+      start: 'top 90%',
       once: true,
       onEnter: (batch) =>
         gsap.to(batch, { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.06, overwrite: true }),
+    })
+
+    // Experience timeline: the accent line draws itself as you scroll.
+    gsap.utils.toArray('.timeline').forEach((tl) => {
+      gsap.fromTo(
+        tl.querySelector('.tl-fill'),
+        { scaleY: 0 },
+        { scaleY: 1, ease: 'none', scrollTrigger: { trigger: tl, start: 'top 70%', end: 'bottom 60%', scrub: true } },
+      )
     })
 
     // Magnetic CTAs: pull toward the cursor by up to 8px (fine pointers only).
@@ -91,21 +132,60 @@ export function setupMotion() {
     return () => {
       offs.forEach((off) => off())
       splits.forEach((s) => s.revert())
-      gsap.ticker.remove(raf)
-      lenis.destroy()
     }
   })
 
+  // Pinned horizontal gallery: vertical scroll drives the track sideways.
+  mm.add(WIDE_MOTION, () => {
+    gsap.utils.toArray('.hscroll').forEach((section) => {
+      const viewport = section.querySelector('.hs-viewport')
+      const track = section.querySelector('.hs-track')
+      const bar = section.querySelector('.hs-bar i')
+      const distance = () => Math.max(0, track.scrollWidth - viewport.clientWidth)
+      const tween = gsap.to(track, {
+        x: () => -distance(),
+        ease: 'none',
+        scrollTrigger: {
+          trigger: section,
+          start: 'top top',
+          end: () => '+=' + distance(),
+          pin: true,
+          scrub: 0.8,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => bar && gsap.set(bar, { scaleX: self.progress }),
+        },
+      })
+      // Cards tilt slightly while the track is moving fast, then settle.
+      gsap.utils.toArray(track.children).forEach((card) => {
+        gsap.from(card, {
+          rotate: 3,
+          yPercent: 8,
+          autoAlpha: 0.3,
+          ease: 'power2.out',
+          scrollTrigger: { trigger: card, containerAnimation: tween, start: 'left 95%', end: 'left 55%', scrub: true },
+        })
+      })
+    })
+  })
+
+  ScrollTrigger.refresh()
   return () => mm.revert()
 }
 
-/** Hero reveal once the intro hands over: H1 lines slide up, the rest fades up. */
+/** Route change: content eases in while the cloud bursts into the new page's shape. */
+export function pageEnter() {
+  if (prefersReducedMotion()) return
+  gsap.from('main', { opacity: 0, duration: 0.6, ease: 'power2.out', clearProps: 'all' })
+}
+
+/** Hero reveal: H1 lines slide up through a mask, the rest fades up. */
 export function revealHero() {
   document.documentElement.classList.remove('intro')
   if (prefersReducedMotion()) return
   const tl = gsap.timeline()
-  tl.from('#hero h1 .li', { yPercent: 110, duration: 0.9, ease: 'power4.out', stagger: 0.08 })
-  tl.from('#hero .rv', { autoAlpha: 0, y: 24, duration: 0.8, ease: 'power3.out', stagger: 0.06 }, 0.25)
+  tl.from('main .hero h1 .li', { yPercent: 110, duration: 0.9, ease: 'power4.out', stagger: 0.08 })
+  tl.from('main .hero .rv', { autoAlpha: 0, y: 24, duration: 0.8, ease: 'power3.out', stagger: 0.06 }, 0.25)
 }
 
 /** Count a number up from 0 when it scrolls into view. */
