@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { work } from '../content/site'
 import WinsStrip from './WinsStrip'
 
@@ -5,7 +6,12 @@ export default function Work() {
   return (
     <section id="work" data-shape="2" aria-labelledby="work-title">
       <div className="wrap">
-        <h2 id="work-title">{work.heading}</h2>
+        <div className="head-row">
+          <h2 id="work-title">{work.heading}</h2>
+          <Link className="more" to="/projects">
+            All projects →
+          </Link>
+        </div>
         <div className="grid">
           {work.projects.map((p) => (
             <article className="card" key={p.title}>

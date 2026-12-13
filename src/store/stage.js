@@ -1,5 +1,3 @@
-import { useSyncExternalStore } from 'react'
-
 // Tiny shared store between the DOM (scroll, Ask terminal) and the WebGL stage.
 // The stage reads `stage` directly every frame, so nothing re-renders per frame.
 //
@@ -20,9 +18,8 @@ const emit = () => {
 
 export function setSection(i) {
   stage.section = i
-  // While the "AY" intro is still holding, don't cut it short for the hero.
-  if (stage.introDone || i !== 0) stage.shape = i
-  if (i !== 0) stage.introDone = true
+  // While the "AY" intro is still holding, the new shape waits for finishIntro().
+  if (stage.introDone) stage.shape = i
   emit()
 }
 
@@ -44,6 +41,4 @@ const subscribe = (fn) => {
   listeners.add(fn)
   return () => listeners.delete(fn)
 }
-export const useActiveSection = () =>
-  useSyncExternalStore(subscribe, () => stage.section)
 export const subscribeStage = subscribe
