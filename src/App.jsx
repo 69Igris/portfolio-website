@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
+import { Analytics } from '@vercel/analytics/react'
+import { SpeedInsights } from '@vercel/speed-insights/react'
 import Cursor from './components/Cursor'
 import Footer from './components/Footer'
 import Nav from './components/Nav'
@@ -92,6 +94,9 @@ export default function App() {
       <Footer />
       {intro && <Preloader onDone={onIntroDone} />}
       {!reducedMotion && finePointer() && <Cursor />}
+      {/* Vercel page views + Core Web Vitals. Unknown paths share one "404" route. */}
+      <Analytics />
+      <SpeedInsights route={pathname in TITLES ? pathname : '/404'} />
     </>
   )
 }
